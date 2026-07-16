@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Platform | Enterprise Project Management</title>
+  <meta name="description" content="Enterprise project management dashboard prototype.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-wrapper">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">Nexus</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="kanban">
+          <i data-lucide="kanban"></i> <span>Kanban Board</span>
+        </button>
+        <button class="nav-item" data-tab="timeline">
+          <i data-lucide="calendar"></i> <span>Gantt Timeline</span>
+        </button>
+        <button class="nav-item" data-tab="analytics">
+          <i data-lucide="bar-chart-2"></i> <span>Analytics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">SV</div>
+          <div class="user-info">
+            <span class="name">Sri Vardhan</span>
+            <span class="role">Product Lead</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="content-header">
+        <div class="header-title">
+          <h1>Product Release Dashboard</h1>
+          <p>Manage sprints, timeline milestones, and predictive velocity analytics.</p>
+        </div>
+        
+        <div class="header-actions">
+          <button id="btn-add-task" class="btn-primary"><i data-lucide="plus"></i> Create Task</button>
+        </div>
+      </header>
+
+      <!-- Dashboard Metric Cards -->
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon" style="background: rgba(79, 107, 255, 0.1); color: #4f6bff;"><i data-lucide="check-circle-2"></i></div>
+          <div class="metric-data">
+            <span class="value" id="count-total">12</span>
+            <span class="label">Total Tasks</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon" style="background: rgba(57, 255, 20, 0.1); color: #39ff14;"><i data-lucide="clock"></i></div>
+          <div class="metric-data">
+            <span class="value" id="count-in-progress">4</span>
+            <span class="label">In Progress</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon" style="background: rgba(255, 183, 0, 0.1); color: #ffb700;"><i data-lucide="clipboard-list"></i></div>
+          <div class="metric-data">
+            <span class="value" id="count-done">5</span>
+            <span class="label">Completed</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon" style="background: rgba(255, 117, 143, 0.1); color: #ff758f;"><i data-lucide="percent"></i></div>
+          <div class="metric-data">
+            <span class="value" id="metric-completion">41%</span>
+            <span class="label">Sprint Progress</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace Tab Panels -->
+      <div class="panels-container">
+        
+        <!-- PANEL 1: KANBAN BOARD -->
+        <section id="panel-kanban" class="tab-panel active">
+          <div class="kanban-grid">
+            
+            <!-- Column 1: To Do -->
+            <div class="kanban-col" data-status="todo">
+              <div class="col-header">
+                <h3>To Do <span class="count-badge" id="badge-todo">3</span></h3>
+              </div>
+              <div class="col-body" id="col-todo">
+                <!-- Tasks will load here dynamically -->
+              </div>
+            </div>
+
+            <!-- Column 2: In Progress -->
+            <div class="kanban-col" data-status="in-progress">
+              <div class="col-header">
+                <h3>In Progress <span class="count-badge" id="badge-in-progress">4</span></h3>
+              </div>
+              <div class="col-body" id="col-in-progress">
+                <!-- Tasks will load here dynamically -->
+              </div>
+            </div>
+
+            <!-- Column 3: In Review -->
+            <div class="kanban-col" data-status="review">
+              <div class="col-header">
+                <h3>In Review <span class="count-badge" id="badge-review">0</span></h3>
+              </div>
+              <div class="col-body" id="col-review">
+                <!-- Tasks will load here dynamically -->
+              </div>
+            </div>
+
+            <!-- Column 4: Done -->
+            <div class="kanban-col" data-status="done">
+              <div class="col-header">
+                <h3>Done <span class="count-badge" id="badge-done">5</span></h3>
+              </div>
+              <div class="col-body" id="col-done">
+                <!-- Tasks will load here dynamically -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- PANEL 2: GANTT TIMELINE -->
+        <section id="panel-timeline" class="tab-panel">
+          <div class="gantt-wrapper card-glass">
+            <div class="gantt-header">
+              <div class="gantt-y-label">Milestone Tasks</div>
+              <div class="gantt-timeline-dates">
+                <span>Week 1</span>
+                <span>Week 2</span>
+                <span>Week 3</span>
+                <span>Week 4</span>
+              </div>
+            </div>
+            <div class="gantt-body" id="gantt-chart-rows">
+              <!-- Gantt Rows will load here dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: ANALYTICS -->
+        <section id="panel-analytics" class="tab-panel">
+          <div class="analytics-grid">
+            
+            <!-- Chart 1: Progress Rings -->
+            <div class="analytics-card card-glass">
+              <h3>Sprint Distribution</h3>
+              <div class="chart-content flex-center">
+                <svg width="200" height="200" viewBox="0 0 200 200" class="progress-ring-svg">
+                  <!-- Gray track ring -->
+                  <circle cx="100" cy="100" r="80" stroke="rgba(255,255,255,0.05)" stroke-width="12" fill="transparent" />
+                  <!-- Accent progress ring -->
+                  <circle id="progress-circle" cx="100" cy="100" r="80" stroke="#4f6bff" stroke-width="12" fill="transparent" 
+                          stroke-dasharray="502" stroke-dashoffset="296" stroke-linecap="round" />
+                  <text x="100" y="105" text-anchor="middle" fill="#ffffff" font-size="28px" font-weight="700" id="progress-text">41%</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Chart 2: Bar Chart -->
+            <div class="analytics-card card-glass">
+              <h3>Predictive Sprint Velocity</h3>
+              <div class="chart-content">
+                <div class="bar-chart-container">
+                  <!-- Bar chart custom SVG -->
+                  <svg width="100%" height="150" viewBox="0 0 300 150" preserveAspectRatio="none">
+                    <!-- Grid Lines -->
+                    <line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                    <line x1="0" y1="75" x2="300" y2="75" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                    <line x1="0" y1="120" x2="300" y2="120" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                    
+                    <!-- Bars -->
+                    <rect x="25" y="60" width="24" height="60" rx="3" fill="#ff758f" />
+                    <rect x="85" y="45" width="24" height="75" rx="3" fill="#4f6bff" />
+                    <rect x="145" y="30" width="24" height="90" rx="3" fill="#39ff14" />
+                    <rect x="205" y="15" width="24" height="105" rx="3" fill="#ffd700" />
+                    <rect x="265" y="10" width="24" height="110" rx="3" fill="#00d4ff" />
+                  </svg>
+                  <div class="bar-labels">
+                    <span>Sprint 1</span>
+                    <span>Sprint 2</span>
+                    <span>Sprint 3</span>
+                    <span>Sprint 4</span>
+                    <span>Sprint 5</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Task Modal Dialog -->
+  <div id="task-modal" class="modal-wrapper">
+    <div class="modal-content card-glass">
+      <div class="modal-header">
+        <h2 id="modal-title">Create New Task</h2>
+        <button id="modal-close" class="close-btn"><i data-lucide="x"></i></button>
+      </div>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <div class="form-group">
+          <label for="task-title-input">Task Title</label>
+          <input type="text" id="task-title-input" placeholder="e.g. Optimize SQL queries" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-status-input">Status</label>
+            <select id="task-status-input">
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="review">In Review</option>
+              <option value="done">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-priority-input">Priority</label>
+            <select id="task-priority-input">
+              <option value="low">Low Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="high">High Priority</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="task-timeline-input">Duration (Weeks)</label>
+          <input type="number" id="task-timeline-input" min="1" max="4" value="1">
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel" class="btn-sec">Cancel</button>
+          <button type="submit" class="btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
